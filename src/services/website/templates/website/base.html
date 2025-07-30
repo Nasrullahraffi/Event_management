@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>APP NAME </title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'website/assets/img/favicon.png' %}">
+    <!-- Place favicon.ico in the root directory -->
+
+    <!-- CSS here -->
+    <link rel="stylesheet" href="{% static 'website/assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/meanmenu.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/default.html' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'website/assets/css/responsive.css' %}">
+</head>
+
+<body>
+
+
+{% include 'website/include/header.html' %}
+
+{% block content %}
+
+{% endblock %}
+
+{% include 'website/include/footer.html' %}
+
+<script src="{% static 'website/assets/js/vendor/modernizr-3.5.0.min.js' %}"></script>
+<script src="{% static 'website/assets/js/vendor/jquery-1.12.4.min.js' %}"></script>
+<script src="{% static 'website/assets/js/popper.min.js' %}"></script>
+<script src="{% static 'website/assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'website/assets/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'website/assets/js/isotope.pkgd.min.js' %}"></script>
+<script src="{% static 'website/assets/js/one-page-nav-min.js' %}"></script>
+<script src="{% static 'website/assets/js/slick.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.meanmenu.min.js' %}"></script>
+<script src="{% static 'website/assets/js/ajax-form.js' %}"></script>
+<script src="{% static 'website/assets/js/wow.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.scrollUp.min.js' %}"></script>
+<script src="{% static 'website/assets/js/imagesloaded.pkgd.min.js' %}"></script>
+<script src="{% static 'website/assets/js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'website/assets/js/plugins.js' %}"></script>
+<script src="{% static 'website/assets/js/main.js' %}"></script>
+</body>
+
+
+</html>
