@@ -1,4 +1,4 @@
-# COMMUNITY APP 😕
+# APP 😕
 
 _application tagline here_
 
