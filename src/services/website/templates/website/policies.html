@@ -3,7 +3,7 @@
 
 {% block content %}
 <!-- page title start  -->
-<section class="page__title  fix text-center">
+<section class="page__title fix text-center">
     <div class="slider__shape">
         <img class="shape triangle" src="{% static 'website/assets/img/aboutpage/topElips.png' %}" alt="topshape">
         <img class="shape dotted-square" src="{% static 'website/assets/img/aboutpage/rightElips.png' %}" alt="rightshape">
@@ -16,9 +16,9 @@
                     <h2 class="page_title">Our Privacy Policy</h2>
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
-                          <li class="breadcrumb-item"><a href="/">Home - Privacy Policy</a></li>
+                            <li class="breadcrumb-item"><a href="/">Home - Privacy Policy</a></li>
                         </ol>
-                      </nav>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -26,15 +26,65 @@
 </section>
 <!-- page title end  -->
 
-
-<!-- contact form Start  -->
+<!-- privacy content start -->
 <div class="contact__wrapper mt-115 mb-80">
     <div class="container">
         <div class="row">
+            <div class="col-xl-6 col-lg-6 col-md-6">
+                <div class="app-image wow fadeInUp" data-wow-delay=".3s"
+                   style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">
+                   <img src="{%  static 'website/assets/img/about/terms-and-conditions.png' %}" alt=""/>
+               </div>
+            </div>
 
+            <div class="col-xl-6 col-lg-6 col-md-6">
+                <h1>Terms of Service</h1>
+                <h6 class="mb-4">Effective Date: August 8, 2025</h6>
+
+                <h4>1. Information We Collect</h4>
+                <p>
+                    We collect personal information when you use our services to book or manage events and appointments. This includes your name, contact details, event preferences, payment information, and communication history.
+                </p>
+
+                <h4>2. How We Use Your Information</h4>
+                <p>
+                    Your data helps us deliver and improve our services. We use it to:
+                    <ul>
+                        <li>Manage event bookings and appointments</li>
+                        <li>Send confirmation emails and updates</li>
+                        <li>Provide customer support</li>
+                        <li>Improve the platform based on usage data</li>
+                    </ul>
+                </p>
+
+                {% comment %} <h4>3. Data Sharing</h4>
+                <p>
+                    We do not sell or rent your personal information. Your data may be shared with event vendors, payment processors, or service providers only as needed to fulfill your requests or comply with legal requirements.
+                </p>
+
+                <h4>4. Cookies and Tracking</h4>
+                <p>
+                    We may use cookies and similar technologies to analyze usage, enhance your experience, and personalize content. You can control cookie preferences through your browser settings.
+                </p>
+
+                <h4>5. Data Security</h4>
+                <p>
+                    We implement appropriate security measures to protect your data from unauthorized access, alteration, or disclosure.
+                </p>
+
+                <h4>6. Your Choices</h4>
+                <p>
+                    You have the right to access, correct, or delete your information. You may also opt out of receiving promotional messages at any time.
+                </p>
+
+                <h4>7. Contact Us</h4>
+                <p>
+                    If you have any questions about this privacy policy, please contact us via our support page or at privacy@yourdomain.com.
+                </p> {% endcomment %}
+            </div>
         </div>
     </div>
 </div>
-
+<!-- privacy content end -->
 
 {% endblock %}
