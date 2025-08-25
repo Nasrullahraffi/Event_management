@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from ..models import Country, City, Interest, Day, Wisdom, GameCategory, Vibe
+from ..models import Country, City, Interest, Day, GameCategory, Vibe
 
 
 class CountrySerializer(serializers.ModelSerializer):
@@ -31,12 +31,6 @@ class InterestSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'added_by_user', 'count_used', 'is_active', 'created_on']
         read_only_fields = ['id', 'added_by_user', 'count_used', 'is_active', 'created_on']
 
-
-class WisdomSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Wisdom
-        fields = ['id', 'name', 'added_by_user', 'count_used', 'is_active', 'created_on']
-        read_only_fields = ['id', 'added_by_user', 'count_used',  'is_active', 'created_on']
 
 
 class VibeSerializer(serializers.ModelSerializer):
@@ -70,7 +64,6 @@ class HelperSerializer(serializers.Serializer):
     countries = CountrySerializer(many=True)
     cities = CitySerializer(many=True)
     interests = InterestSerializer(many=True)
-    wisdoms = WisdomSerializer(many=True)
     days = DaySerializer(many=True)
     vibes = VibeSerializer(many=True)
     game_categories = GameCategorySerializer(many=True)

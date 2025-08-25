@@ -33,6 +33,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+CORS_ALLOW_ALL_ORIGINS = True 
+
 INSTALLED_APPS = [
     # DJANGO APPS
     'django.contrib.admin',
@@ -44,6 +46,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
 
+    #Cors header added by zian
+    "corsheaders",
+    
     # STARTER APPS
     'crispy_forms',
     'crispy_bootstrap5',
@@ -66,13 +71,15 @@ INSTALLED_APPS = [
     # YOUR APPS
     'src.core.apps.CoreConfig',
     'src.services.accounts.apps.AccountsConfig',
-    'src.services.notes.apps.NotesAppConfig',
+    'src.services.events.apps.EventsAppConfig',
     'src.services.website.apps.WebsiteAppConfig',
 
 
     # mailchimp
     'mailchimp_transactional',
     'notifications'
+    
+    
 ]
 # MAILCHIMP SETTINGS
 MAILCHIMP_API_KEY = env('MAILCHIMP_API_KEY')
@@ -80,6 +87,10 @@ MAILCHIMP_FROM_EMAIL = env('MAILCHIMP_FROM_EMAIL')
 EMAIL_HOST = "smtp.mandrillapp.com"
 
 MIDDLEWARE = [
+    #cors header added by zain
+    "corsheaders.middleware.CorsMiddleware",
+    
+    
     # DJANGO MIDDLEWARES
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -88,6 +99,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
 ]
 
 AUTHENTICATION_BACKENDS = (
@@ -105,10 +117,10 @@ REST_FRAMEWORK = {
         # 'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly'
     ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
         'rest_framework.authentication.BasicAuthentication',
         # 'rest_framework.authentication.SessionAuthentication',
         # 'rest_framework_simplejwt.authentication.JWTAuthentication',
-        'rest_framework.authentication.TokenAuthentication',
     ],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.LimitOffsetPagination',
 }
@@ -216,7 +228,7 @@ DJANGORESIZED_DEFAULT_NORMALIZE_ROTATION = True
 """ ALL-AUTH SETUP --------------------------------------------------------------------------------"""
 ACCOUNT_LOGOUT_ON_GET = True
 SOCIALACCOUNT_EMAIL_VERIFICATION = 'none'
-ACCOUNT_LOGIN_METHODS = ['email']
+ACCOUNT_LOGIN_METHODS = ['email', 'username']
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_UNIQUE_EMAIL = True
 OLD_PASSWORD_FIELD_ENABLED = True
@@ -238,3 +250,33 @@ SOCIALACCOUNT_PROVIDERS = {
 
 """  ACCOUNT ADAPTER Modify Login/Signup Redirect UR----------------------------------------------------"""
 ACCOUNT_ADAPTER = "src.services.accounts.adapters.MyAccountAdapter"
+
+
+
+SWAGGER_SETTINGS = {
+    'USE_SESSION_AUTH': False,
+    'SECURITY_DEFINITIONS': {
+        'Token': {
+            'type': 'apiKey',
+            'name': 'Authorization',  # the header name
+            'in': 'header',
+            # You will enter:  Token <your_token_here>
+        }
+    },
+
+    # 2) Apply it to all operations by default
+    'DEFAULT_SECURITY': [{'Token': []}],
+
+    # 3) Make sure Swagger calls the correct base URL (adjust if needed)
+    # If your real endpoints are under /events/api/, set:
+    # 'DEFAULT_API_URL': 'http://127.0.0.1:8000/events/'
+    'DEFAULT_API_URL': 'http://127.0.0.1:8000/',
+}
+
+
+
+STRIPE_SECRET_KEY = env('STRIPE_SECRET_KEY')
+STRIPE_WEBHOOK_SECRET = env('STRIPE_WEBHOOK_SECRET')
+
+FRONTEND_SUCCESS_URL = f"http://127.0.0.1:8000/events/api/payments/success/"
+FRONTEND_CANCEL_URL  = f"http://127.0.0.1:8000/events/api/payments/cancel/"

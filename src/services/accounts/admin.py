@@ -17,9 +17,7 @@ from django.utils.translation import gettext, gettext_lazy as _
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.debug import sensitive_post_parameters
 
-from .models import (
-    User, UserNotificationsConfig, UserWisdom,
-)
+from .models import User
 
 csrf_protect_m = method_decorator(csrf_protect)
 sensitive_post_parameters_m = method_decorator(sensitive_post_parameters())
@@ -39,7 +37,7 @@ class UserCustomAdmin(admin.ModelAdmin):
             'fields': ('user_type', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions'),
         }),
         ('Preferences', {
-            'fields': ('interests', 'wisdoms'),
+            'fields': ('interests', ),
         }),
         ('Important dates', {'fields': ('last_login', 'date_joined')}),
     )
@@ -57,7 +55,7 @@ class UserCustomAdmin(admin.ModelAdmin):
     add_fieldsets = (
         (None, {
             'classes': ('wide',),
-            'fields': ('username', 'password1', 'password2'),
+            'fields': ('username', 'email', 'password1', 'password2', 'user_type'),
         }),
     )
 
@@ -204,24 +202,6 @@ class UserCustomAdmin(admin.ModelAdmin):
             request.POST = request.POST.copy()
             request.POST['_continue'] = 1
         return super().response_add(request, obj, post_url_continue)
-
-
-@admin.register(UserWisdom)
-class UserWisdomAdmin(admin.ModelAdmin):
-    list_display = ['id', 'user', 'wisdom', 'created_at']
-
-
-
-@admin.register(UserNotificationsConfig)
-class UserNotificationsConfigAdmin(admin.ModelAdmin):
-    """
-    Admin for UserNotificationConfig
-    """
-    list_display = [
-        'id', 'user', 'on_new_members', 'on_event_reminders', 'on_invitations', 'on_new_posts',
-        'on_comments', 'on_quotes'
-    ]
-    search_fields = ['user__username', 'user__email']
 
 # CUSTOM USER
 admin.site.register(User, UserCustomAdmin)

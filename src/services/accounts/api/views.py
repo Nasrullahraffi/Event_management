@@ -5,8 +5,8 @@ from rest_framework.generics import get_object_or_404, UpdateAPIView, RetrieveAP
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.status import HTTP_404_NOT_FOUND
 
-from .serializers import UserSerializer, UserUpdateSerializer, UserNotificationsConfigSerializer, UserWisdomSerializer
-from ..models import User, UserNotificationsConfig, UserWisdom
+from .serializers import UserSerializer, UserUpdateSerializer
+from ..models import User
 
 
 class UserUpdateAPIView(UpdateAPIView):
@@ -37,66 +37,6 @@ class UserRetrieveAPIView(RetrieveAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
     permission_classes = [AllowAny]
-
-
-class NotificationUpdateAPIView(UpdateAPIView):
-    queryset = UserNotificationsConfig.objects.all()
-    serializer_class = UserNotificationsConfigSerializer
-    permission_classes = [IsAuthenticated]
-
-    def get_object(self):
-        notification_id = self.kwargs.get('pk')
-        notification = get_object_or_404(UserNotificationsConfig, pk=notification_id)
-
-        # if admin or logged in user
-        if self.request.user.is_staff or self.request.user == notification.user:
-            return notification
-
-        return HTTP_404_NOT_FOUND
-
-
-class UserWisdomCreateAPIView(CreateAPIView):
-    """
-    AUTH: Authenticated users only<br>
-    POST: Add a wisdom to the user's wisdoms<br>
-    """
-    serializer_class = UserWisdomSerializer
-    queryset = UserWisdom.objects.all()
-    permission_classes = [IsAuthenticated]
-
-    def perform_create(self, serializer):
-        # CHECK IF ALREADY EXISTS
-
-        wisdom = serializer.validated_data.get('wisdom')
-        if UserWisdom.objects.filter(user=self.request.user, wisdom=wisdom).exists():
-
-            raise serializers.ValidationError(
-                {"wisdom": ["This wisdom is already added to your wisdoms."]}
-            )
-
-        # SAVE THE WISDOM
-        user = self.request.user
-        serializer.save(user=user)
-
-
-class UserWisdomUpdateDestroyAPIView(UpdateAPIView, DestroyAPIView):
-    """
-    AUTH: Authenticated users only<br>
-    DELETE: Remove wisdom from the user's wisdoms<br>
-    """
-    serializer_class = UserWisdomSerializer
-    queryset = UserWisdom.objects.all()
-    permission_classes = [IsAuthenticated]
-
-    def get_object(self):
-        wisdom_id = self.kwargs.get('pk')
-        wisdom = get_object_or_404(UserWisdom, pk=wisdom_id)
-
-        # if admin or logged in user
-        if self.request.user.is_staff or self.request.user == wisdom.user:
-            return wisdom
-
-        return HTTP_404_NOT_FOUND
 
 
 class WhoAmIAPIView(RetrieveAPIView):

@@ -19,7 +19,7 @@ urlpatterns += [
     path('', include('src.api.urls')),
     path('', include('src.services.accounts.urls')),
     path('', include('src.core.urls')),
-    path('', include('src.services.notes.urls')),
+    path('', include('src.services.events.urls')),
 
 ]
 

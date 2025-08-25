@@ -5,13 +5,12 @@ from django_resized import ResizedImageField
 from phonenumber_field.modelfields import PhoneNumberField
 from django.utils.translation import gettext_lazy as _
 
-from src.core.models import Gender, Wisdom
+from src.core.models import Gender
 
 
 class UserType(models.TextChoices):
-    LEAD = 'LEAD', _('LEAD')
-    ADMIN = 'ADMIN', _('ADMIN')
-    USER = 'User', 'User'
+    ORGANIZER = "ORGANIZER", "Organizer"
+    USER = "USER", "User"
 
 
 class User(AbstractUser):
@@ -51,11 +50,6 @@ class User(AbstractUser):
         verbose_name = 'User'
         verbose_name_plural = 'Users'
 
-    @property
-    def wisdoms(self):
-        """Get wisdoms through UserWisdom relationship"""
-        return UserWisdom.objects.filter(user=self)
-
     def __str__(self):
         if self.first_name and self.last_name:
             return f'{self.first_name} {self.last_name}'
@@ -77,59 +71,4 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         if not self.referral_code:
             self.referral_code = self.username
-
-        # if self.user_type == UserType.ADMIN:
-        #     self.is_staff = True
-        # elif self.user_type == UserType.LEAD:
-        #     self.is_staff = False
-        # else:
-        #     self.is_staff = False
-
         super(User, self).save(*args, **kwargs)
-
-    @property
-    def notification_settings(self):
-        data, created = UserNotificationsConfig.objects.get_or_create(user=self)
-        return data
-
-
-class UserWisdom(models.Model):
-    user = models.ForeignKey(
-        'accounts.User', on_delete=models.CASCADE, related_name='user_wisdoms'
-    )
-    wisdom = models.ForeignKey(
-        'core.Wisdom', on_delete=models.CASCADE, related_name='wisdom_users'
-    )
-    description = models.TextField(null=True, blank=True, help_text="Description of the wisdom")
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return str(self.id)
-
-    class Meta:
-        verbose_name_plural = "User Wisdoms"
-        ordering = ['-created_at']
-
-    def clean(self):
-        if UserWisdom.objects.filter(user=self.user, wisdom=self.wisdom).exists():
-            raise ValidationError(_("This wisdom is already associated with the user."))
-
-
-
-class UserNotificationsConfig(models.Model):
-    """
-    Notification settings for each user
-    """
-    user = models.OneToOneField('accounts.User', on_delete=models.CASCADE, related_name='notification_setting')
-    on_new_members = models.BooleanField(default=True)
-    on_event_reminders = models.BooleanField(default=True)
-    on_invitations = models.BooleanField(default=True)
-    on_new_posts = models.BooleanField(default=True)
-    on_comments = models.BooleanField(default=True)
-    on_quotes = models.BooleanField(default=True)
-
-    class Meta:
-        verbose_name_plural = "Notification Config"
-
-    def __str__(self):
-        return f"Notification Settings for {self.user.username}"

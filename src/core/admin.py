@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from .models import (
-    Country, Application, City, Wisdom, Interest, Day, GameCategory, Vibe
+    Country, Application, City, Interest, Day, GameCategory, Vibe
 )
 
 
@@ -22,11 +22,6 @@ class CityAdmin(admin.ModelAdmin):
 
 @admin.register(Interest)
 class InterestAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'added_by_user', 'is_active', 'created_on')
-
-
-@admin.register(Wisdom)
-class WisdomAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'added_by_user', 'is_active', 'created_on')
 
 

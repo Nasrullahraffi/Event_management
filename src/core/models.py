@@ -83,25 +83,6 @@ class Interest(models.Model):
         return self.name
 
 
-class Wisdom(models.Model):
-    name = models.CharField(max_length=100, unique=True, null=False, blank=False)
-
-    is_active = models.BooleanField(default=True)
-    added_by_user = models.BooleanField(default=False, help_text='Indicates if the wisdom was added by a user')
-
-    created_on = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ['-created_on']
-        verbose_name_plural = 'Wisdom'
-
-    @property
-    def count_used(self):
-        return self.user_wisdoms.count()
-
-    def __str__(self):
-        return self.name
-
 
 class Vibe(models.Model):
     name = models.CharField(max_length=100, unique=True, null=False, blank=False)

@@ -3,6 +3,8 @@ from allauth.account.adapter import DefaultAccountAdapter
 from django.shortcuts import resolve_url
 from django.urls import reverse
 from django.http import HttpResponseRedirect
+from src.services.accounts.models import UserType
+from src.services.events.models import Organizer
 
 
 class MyAccountAdapter(DefaultAccountAdapter):
@@ -29,3 +31,21 @@ class MyAccountAdapter(DefaultAccountAdapter):
             return HttpResponseRedirect(reverse('account_set_password'))
         else:
             return HttpResponseRedirect(reverse('/'))
+    
+    def save_user(self, request, user, form, commit=True):
+        user = super().save_user(request, user, form, commit=False)
+
+        # pull role from request data (Flutter sends role)
+        user_type = request.data.get("user_type", UserType.USER)
+        if user_type not in [UserType.ORGANIZER, UserType.USER]:
+            user_type = UserType.USER
+        user.user_type = user_type
+
+        if commit:
+            user.save()
+
+        # auto-create Organizer profile if needed
+        if user.user_type == UserType.ORGANIZER and not hasattr(user, "organizer_profile"):
+            Organizer.objects.create(user=user, org_name=user.username or user.email.split("@")[0])
+
+        return user
