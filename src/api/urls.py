@@ -15,5 +15,5 @@ urlpatterns += [
 
 """ Version 1 of the API ------------------------------------------------------------------------------------------- """
 urlpatterns += [
-    path('auth/', include('src.api.auth.urls', namespace='auth')),
+    path('auth/', include('src.api.auth.urls')),
 ]

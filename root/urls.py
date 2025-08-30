@@ -15,10 +15,11 @@ handler500 = handler500
 
 """ INTERNAL REQUIRED APPS ----------------------------------------------------------------------------------------- """
 urlpatterns += [
+    
     path('', include('src.services.website.urls', namespace='website')),
     path('', include('src.api.urls')),
     path('', include('src.services.accounts.urls')),
-    path('', include('src.core.urls')),
+    # path('', include('src.core.urls')),
     path('', include('src.services.events.urls')),
 
 ]

@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
-
+from src.services.accounts.models import User, UserType
 # --- Organizer & Taxonomy ---
 
 class Organizer(models.Model):
@@ -16,6 +16,7 @@ class Organizer(models.Model):
 class Category(models.Model):
     name = models.CharField(max_length=80, unique=True)
     slug = models.SlugField(max_length=80, unique=True)
+    image = models.ImageField(upload_to='category_images/')
     def __str__(self): return self.name
 
 # --- Venues & Events ---
@@ -65,7 +66,7 @@ class Event(models.Model):
     # online
     online_url = models.URLField(blank=True)
 
-    cover_image = models.URLField(blank=True)
+    cover_image = models.ImageField(upload_to="event_covers/", blank=True)
     categories = models.ManyToManyField(Category, through="EventCategory", blank=True)
 
     published_at = models.DateTimeField(null=True, blank=True)
@@ -89,10 +90,16 @@ class EventCategory(models.Model):
         unique_together = ("event", "category")
 
 # --- Tickets & Booking ---
-
+TICKET_TYPE_CHOICES = (
+    ('VIP', 'Vip'),
+    ('PREMIUM', 'Premium'),
+    ('REGULAR', 'Regular'),
+    ('FREE', 'Free'),
+)
 class TicketType(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="ticket_types")
     name = models.CharField(max_length=120)
+    type = models.CharField(choices=TICKET_TYPE_CHOICES, default='FREE')
     price = models.DecimalField(max_digits=10, decimal_places=2)
     currency = models.CharField(max_length=3, default="PKR")
     capacity = models.PositiveIntegerField()
@@ -101,12 +108,21 @@ class TicketType(models.Model):
     sales_end_at = models.DateTimeField()
     is_active = models.BooleanField(default=True)
 
+
     class Meta:
         unique_together = ("event", "name")
+
+        constraints = [
+            models.UniqueConstraint(fields=["event", "type"], name="unique_ticket_type_per_event")
+        ]
+
 
     def __str__(self):
         return f"{self.event} - {self.name}"
 
+# class Event_Coordinators(models.Model):
+#     name = models.CharField(max_length=255, blank=True, null=True)
+#     user = models.ForeignKey(User, on_delete=models.CASCADE)
 class BookingStatus(models.TextChoices):
     PENDING          = "PENDING", "Pending"
     AWAITING_PAYMENT = "AWAITING_PAYMENT", "Awaiting Payment"
